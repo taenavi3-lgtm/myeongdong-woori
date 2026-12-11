@@ -2489,6 +2489,8 @@
     box.className = "receipt-send is-" + state;
     if (state === "sending") {
       box.textContent = "상담 내용을 담당자 메일로 보내는 중입니다…";
+    } else if (state === "waiting") {
+      box.textContent = "메일 서버 응답이 조금 늦어지고 있습니다. 화면을 닫지 마시고 잠시만 더 기다려 주세요.";
     } else if (state === "sent") {
       box.textContent = "상담 내용이 담당자 메일로 전달되었습니다. 확인 후 연락드리겠습니다.";
     } else {
@@ -2516,15 +2518,24 @@
     };
 
     var done = false;
+
+    /* FormSubmit 응답이 30~50초 걸리는 일이 있어, 30초에 실패로 끊지 않고
+       안내만 바꿔 가며 90초까지 기다린 뒤에 최종 실패를 보여준다. */
+    var hint = window.setTimeout(function () {
+      if (done) return;
+      setSendState("waiting");
+    }, 20000);
+
     var timer = window.setTimeout(function () {
       if (done) return;
       done = true;
       setSendState("failed");
-    }, 30000);
+    }, 90000);
 
     function finish(ok) {
       if (done) return;
       done = true;
+      window.clearTimeout(hint);
       window.clearTimeout(timer);
       setSendState(ok ? "sent" : "failed");
     }
