@@ -2491,6 +2491,8 @@
       box.textContent = "상담 내용을 담당자 메일로 보내는 중입니다…";
     } else if (state === "waiting") {
       box.textContent = "메일 서버 응답이 조금 늦어지고 있습니다. 화면을 닫지 마시고 잠시만 더 기다려 주세요.";
+    } else if (state === "waiting-long") {
+      box.textContent = "아직 담당자 메일로 보내는 중입니다. 급하시면 02-3789-3520으로 전화 주시면 바로 확인해 드리겠습니다.";
     } else if (state === "sent") {
       box.textContent = "상담 내용이 담당자 메일로 전달되었습니다. 확인 후 연락드리겠습니다.";
     } else {
@@ -2519,23 +2521,29 @@
 
     var done = false;
 
-    /* FormSubmit 응답이 30~50초 걸리는 일이 있어, 30초에 실패로 끊지 않고
-       안내만 바꿔 가며 90초까지 기다린 뒤에 최종 실패를 보여준다. */
+    /* FormSubmit 응답이 30~75초 걸린다. 20초/60초에는 안내만 바꾸고,
+       실제 응답이 사실상 오지 않을 때만(150초) 실패로 표시한다. */
     var hint = window.setTimeout(function () {
       if (done) return;
       setSendState("waiting");
     }, 20000);
 
+    var hint2 = window.setTimeout(function () {
+      if (done) return;
+      setSendState("waiting-long");
+    }, 60000);
+
     var timer = window.setTimeout(function () {
       if (done) return;
       done = true;
       setSendState("failed");
-    }, 90000);
+    }, 150000);
 
     function finish(ok) {
       if (done) return;
       done = true;
       window.clearTimeout(hint);
+      window.clearTimeout(hint2);
       window.clearTimeout(timer);
       setSendState(ok ? "sent" : "failed");
     }
