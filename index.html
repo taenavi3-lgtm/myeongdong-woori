@@ -383,6 +383,23 @@
   }
   .tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:800}
   .tab:hover:not([aria-pressed="true"]){border-color:var(--coral);color:var(--coral-ink)}
+  .tab .tab-n{
+    display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;
+    background:var(--soft);border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;letter-spacing:0;line-height:1.5;color:var(--ink2);
+  }
+  .tab[aria-pressed="true"] .tab-n{background:rgba(255,255,255,.16);border-color:transparent;color:var(--bg)}
+
+  .list-more{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:26px}
+  .btn-more{
+    min-width:220px;min-height:52px;padding:0 26px;border-radius:999px;
+    border:1px solid var(--line2);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    transition:border-color .18s,color .18s,background .18s;
+  }
+  .btn-more:hover{border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
+  .btn-more b{color:var(--coral-ink)}
+  .more-note{font-size:13.5px;color:var(--muted);text-align:center}
 
   .listing-grid{display:grid;gap:16px;margin-top:24px}
   .listing-grid > .empty{grid-column:1/-1}
@@ -809,6 +826,35 @@
   .sheet-detail{max-width:640px;padding:0}
   .dt-photo{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
   .dt-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .dt-stage{position:absolute;inset:0}
+  .dt-stage .lph{position:absolute;inset:0;display:grid;place-items:center}
+  .dt-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+    border:0;background:rgba(10,16,28,.56);color:#fff;cursor:pointer;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .dt-nav svg{width:21px;height:21px}
+  .dt-prev{left:10px}
+  .dt-next{right:10px}
+  .dt-count{
+    position:absolute;left:12px;top:12px;z-index:2;
+    padding:5px 11px;border-radius:999px;background:rgba(10,16,28,.6);color:#fff;
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .dt-thumbs{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    display:flex;gap:7px;padding:26px 12px 10px;overflow-x:auto;
+    background:linear-gradient(to top,rgba(6,10,18,.66),rgba(6,10,18,0));
+    scrollbar-width:none;
+  }
+  .dt-thumbs::-webkit-scrollbar{display:none}
+  .dt-thumbs button{
+    flex:none;width:56px;height:44px;padding:0;border-radius:9px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);cursor:pointer;
+  }
+  .dt-thumbs button[aria-current="true"]{border-color:var(--coral)}
+  .dt-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   .dt-close{
     position:absolute;top:12px;right:12px;z-index:2;
     display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
@@ -848,6 +894,16 @@
   .dt-yt svg{width:20px;height:20px}
   .dt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
   .dt-actions .btn{flex:1 1 200px}
+  .dt-blogtitle{margin-top:18px;font-size:13.5px;line-height:1.6;color:var(--muted);word-break:break-word}
+  .dt-blog{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;margin-top:12px;min-height:48px;border-radius:13px;
+    border:1px solid var(--line2);background:var(--card);color:var(--ink2);
+    font-size:15.5px;font-weight:700;letter-spacing:-.02em;
+    transition:border-color .18s,color .18s,background .18s;
+  }
+  .dt-blog:hover{border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
+  .dt-blog svg{width:19px;height:19px}
 
   /* 매물 관리 */
   .admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
@@ -1225,16 +1281,19 @@
 
       <div class="tabs" id="tabs" role="group" aria-label="매물 분야">
         <button class="tab" type="button" data-filter="전체" aria-pressed="true">전체</button>
-        <button class="tab" type="button" data-filter="상가·점포" aria-pressed="false">상가·점포</button>
-        <button class="tab" type="button" data-filter="사무실" aria-pressed="false">사무실</button>
-        <button class="tab" type="button" data-filter="매매·건물" aria-pressed="false">매매·건물</button>
       </div>
 
       <div class="listing-grid" id="listingGrid">
         <div class="empty">
+          <span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h7A1.5 1.5 0 0 1 14 5.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h4M7 12h4M7 16h4M16.5 13.5h1M16.5 17h1"/></svg></span>
           <h3>매물을 불러오는 중입니다</h3>
           <p>잠시 후에도 보이지 않으면 02-3789-3520으로 전화 주세요.</p>
         </div>
+      </div>
+
+      <div class="list-more" id="listMore" hidden>
+        <button class="btn-more" type="button" id="moreBtn">매물 더 보기</button>
+        <p class="more-note" id="moreNote"></p>
       </div>
     </div>
   </section>
@@ -1525,6 +1584,15 @@
 <div class="sheet-wrap" id="detailWrap" hidden>
   <div class="sheet sheet-detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
     <div class="dt-photo" id="dtPhoto">
+      <div class="dt-stage" id="dtStage"></div>
+      <button class="dt-nav dt-prev" type="button" id="dtPrev" aria-label="이전 사진" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>
+      </button>
+      <button class="dt-nav dt-next" type="button" id="dtNext" aria-label="다음 사진" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>
+      </button>
+      <span class="dt-count" id="dtCount" hidden></span>
+      <div class="dt-thumbs" id="dtThumbs" hidden></div>
       <button class="dt-close" type="button" id="dtClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -1540,6 +1608,11 @@
         <p class="dt-desc" id="dtDesc"></p>
       </div>
       <p class="dt-sample" id="dtSample" hidden>확인용 예시 매물입니다. 실제 매물이 아닙니다.</p>
+      <p class="dt-blogtitle" id="dtBlogTitle" hidden></p>
+      <a class="dt-blog" id="dtBlog" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h5v16H6a1.5 1.5 0 0 1-1.5-1.5v-13Z"/><path d="M19.5 5.5A1.5 1.5 0 0 0 18 4h-5v16h5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/></svg>
+        블로그 상세 보기
+      </a>
       <a class="dt-yt" id="dtYt" href="#" target="_blank" rel="noopener" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.3 9.6v4.8l4.2-2.4-4.2-2.4Z" fill="currentColor" stroke="none"/></svg>
         유튜브로 보기
@@ -1554,6 +1627,7 @@
     </div>
   </div>
 </div>
+
 
 <script>
 (function () {
@@ -1584,6 +1658,27 @@
 
   function safePhoto(p) {
     return (typeof p === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(p)) ? p : "";
+  }
+
+  /* 페이지 폴더 안의 사진만 허용한다(listings/파일명.jpg) */
+  function safePhotoPath(p) {
+    var s = String(p == null ? "" : p).trim();
+    return /^listings\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(s) ? s : "";
+  }
+
+  /* 매물 사진 목록: 직접 올린 사진(photo)과 블로그 사진(photos)을 합침 */
+  function photosOf(l) {
+    var out = [];
+    var one = safePhoto(l.photo);
+    if (one) out.push(one);
+    var many = l.photos;
+    if (Object.prototype.toString.call(many) === "[object Array]") {
+      for (var i = 0; i < many.length; i++) {
+        var p = safePhotoPath(many[i]);
+        if (p && out.indexOf(p) === -1) out.push(p);
+      }
+    }
+    return out;
   }
 
   function safeUrl(u) {
@@ -1671,57 +1766,136 @@
   }
 
   /* ---------- 공개 매물 ----------
-     외부 방문자 화면에도 항상 보이도록 페이지에 함께 넣어 두는 매물.
-     방문자의 저장소(localStorage)와 섞이지 않게 읽을 때마다 메모리에만 합친다. */
-  var PUBLISHED = [
-    {
-      id: "md2-1f",
-      title: "중구 명동2가 1층 상가",
-      type: "상가·점포",
-      deal: "월세",
-      place: "중구 명동2가",
-      area: "1층 46.5㎡",
-      floor: "1층 / 13층",
-      deposit: "3억 원",
-      rent: "3,329만 원",
-      salePrice: "",
-      premium: "있음 (유선문의 010-8110-3545)",
-      maintenance: "78만 원",
-      usage: "1종 근린생활시설",
-      approvalDate: "1969.5.10",
-      moveIn: "2026년 12월 이후(협의)",
-      conditions: "주차불가 / 서향 / 화장실 0개 / 방 없음",
-      memo: "",
-      youtube: "",
-      photo: "",
-      status: "active",
-      sample: false,
-      createdAt: 1796984560872,
-      updatedAt: 1796984560872,
-      price: "보증금 3억 원 / 월세 3,329만 원"
-    }
+     블로그에 올린 최근 6개월(2026년 6월 이후) 매물. 페이지에 함께 넣어 두고
+     저장소(localStorage)에 수정·추가한 매물이 있으면 그 값을 우선한다. */
+  var INITIAL_LISTINGS = [
+    {"id":"md2-1f","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"46.5m²","floor":"1층/13층","deposit":"3억 원","rent":"3,329만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"78만 원","usage":"1종 근린생활시설","approvalDate":"1969.5.10","moveIn":"2026년 12월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-001-1.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224511344554","blogTitle":"명동 상가 가격 평당 200만원? 그럼에도 수요가 넘치는 이유","category":"중구명동임대추천","source":"madamreale","date":"2026-12-10","status":"active","sample":false,"createdAt":1796860800000,"price":"보증금 3억 원 / 월세 3,329만 원"},
+    {"id":"listing-002","title":"중구 명동2가 2층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"159.44m²(약 48평)","floor":"2층 / 5층","deposit":"1억 원","rent":"840만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"음식점","approvalDate":"1976.6.24","moveIn":"2026년 12월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-002-1.jpg"],"blogUrl":"https://blog.naver.com/md_woori/224502833467","blogTitle":"명동 부동산 식당 상가 임대 48평 대형평수 식당 월세","category":"명동상가임대","source":"md_woori","date":"2026-12-03","status":"active","sample":false,"createdAt":1796256000000,"price":"보증금 1억 원 / 월세 840만 원"},
+    {"id":"listing-003","title":"중구 을지로2가 1~2층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로2가","area":"124.37m² (실제면적 더 넓음)","floor":"1~2층 /2층 통건물","deposit":"1억 5,000만 원","rent":"1,900만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"영업시설","approvalDate":"1956.10.10","moveIn":"2026년 12월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224502756396","blogTitle":"명동 상가 임대 을지로입구 식당 음식점 창업 추천","category":"명동상가임대","source":"md_woori","date":"2026-12-03","status":"active","sample":false,"createdAt":1796256000000,"price":"보증금 1억 5,000만 원 / 월세 1,900만 원"},
+    {"id":"listing-004","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"122.88m²(대장상/ 실사용면적은 34평)","floor":"1층 / 5층","deposit":"1억 5,000만 원","rent":"700만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1983.2.26","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-004-1.jpg","listings/listing-004-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224500991306","blogTitle":"명동 상가 임대 부동산 세계 9위 임대료에도 글로벌 브랜드가 몰리는 이유","category":"중구명동임대추천","source":"madamreale","date":"2026-12-02","status":"active","sample":false,"createdAt":1796169600000,"price":"보증금 1억 5,000만 원 / 월세 700만 원"},
+    {"id":"listing-005","title":"중구 충무로1가 2층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로1가","area":"159.44m² (48평)","floor":"2층 / 5층","deposit":"1억 원","rent":"840만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"제2종 근린생활시설","approvalDate":"1976.6.24","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-005-1.jpg","listings/listing-005-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224493349444","blogTitle":"명동 음식점 임대｜식당 창업할 때 보증금·월세·권리금은 얼마나 들까","category":"중구명동임대추천","source":"madamreale","date":"2026-11-26","status":"active","sample":false,"createdAt":1795651200000,"price":"보증금 1억 원 / 월세 840만 원"},
+    {"id":"listing-006","title":"중구 명동2가 1층~2층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"250.8m²(1층38평/ 2층38평)","floor":"1층~2층 /13층","deposit":"13억 원","rent":"1억 3,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1969.5.10","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-006-1.jpg","listings/listing-006-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224491687084","blogTitle":"명동 플래그십 스토어 입점 가이드: 명동 대형 상가 시세와 대형 약국 추천물건","category":"중구명동임대추천","source":"madamreale","date":"2026-11-25","status":"active","sample":false,"createdAt":1795564800000,"price":"보증금 13억 원 / 월세 1억 3,000만 원"},
+    {"id":"listing-007","title":"중구 명동2가 1~2층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"132.24m²(약 40평)","floor":"1~2층 / 4층","deposit":"4억 원","rent":"3,500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"제1종근린생활시설","approvalDate":"1957.10.1.","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-007-1.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224483836605","blogTitle":"명동부동산 상가 월세 정보) 한한령 해제, 지금 '명동'에 깃발을 꽂아야 하는 진짜 이유","category":"중구명동임대추천","source":"madamreale","date":"2026-11-19","status":"active","sample":false,"createdAt":1795046400000,"price":"보증금 4억 원 / 월세 3,500만 원"},
+    {"id":"listing-008","title":"종로구 묘동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 묘동","area":"대지 184㎡ / 연면적 343.07㎡","floor":"1 / 1층","deposit":"3,000만 원","rent":"300만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"2종 근린생활시설","approvalDate":"알수없음","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 남향 / 화장실1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-008-1.jpg","listings/listing-008-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224467640426","blogTitle":"서순라길 부동산 서순라길 상가 월세 임대 권리금 시세는?","category":"종로임대추천매물","source":"madamreale","date":"2026-11-06","status":"active","sample":false,"createdAt":1793923200000,"price":"보증금 3,000만 원 / 월세 300만 원"},
+    {"id":"listing-009","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"85.9m²(약 26평)","floor":"1 / 6층","deposit":"2억 원","rent":"1,500만 원","salePrice":"","premium":"","maintenance":"실비","usage":"판매점 /영업","approvalDate":"2026.6.23","moveIn":"2026년 11월 이후(협의)","conditions":"주차불가 / 남향 / 화장실1개/ 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-009-1.jpg","listings/listing-009-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224454480341","blogTitle":"명동 무권리 상가 임대 BEST 월세 및 권리금 시세 알아보기","category":"중구명동임대추천","source":"madamreale","date":"2026-10-26","status":"active","sample":false,"createdAt":1792972800000,"price":"보증금 2억 원 / 월세 1,500만 원"},
+    {"id":"listing-010","title":"종로구 인의동 통건물","type":"매매·건물","deal":"매매","place":"종로구 인의동","area":"대지 256.5㎡ / 연면적 638.54㎡","floor":"지 1층 ~ 지상 5층 (통건물 전체)","deposit":"","rent":"","salePrice":"70억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1982.6.22","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449944395","blogTitle":"종로 호스텔 매매 ) 종로5가 빌딩 호스텔 변경 가능 매매 평당 1억 이하 숙박업 근생","category":"호스텔/모텔","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"매매가 70억 원"},
+    {"id":"listing-011","title":"중구 을지로3가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로3가","area":"82.62m²","floor":"1층/3층","deposit":"6,000만 원","rent":"550만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"점포","approvalDate":"1983.9.28","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 북향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449985309","blogTitle":"을지로 상가 임대 핵심 입지 점심 저녁 을지로3가 초역세권 상가 월세 권리금 합리적인 선에서!","category":"핵심상권상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 6,000만 원 / 월세 550만 원"},
+    {"id":"listing-012","title":"종로구 청진동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 청진동","area":"대장상 48.6㎡ / 실면적 20평","floor":"1층/4층","deposit":"1억 원","rent":"500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"영업용","approvalDate":"1961.11.1","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449990957","blogTitle":"청진동 부동산 : 종각역 광화문 식당 상가 종로구청 공사 중 더 좋아질 곳","category":"핵심상권상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 1억 원 / 월세 500만 원"},
+    {"id":"listing-013","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"72.73m²","floor":"1층/3층","deposit":"3억 원","rent":"2,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"2종 근린생활시설","approvalDate":"알수없음","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449960628","blogTitle":"명동 상가 부동산 추천! 메인로드 전면이 매우 좋은 상가를 추천드립니다.","category":"명동상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 3억 원 / 월세 2,000만 원"},
+    {"id":"listing-014","title":"중구 을지로3가 2층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로3가","area":"133m²(약 40평)","floor":"2층/6층","deposit":"5,000만 원","rent":"450만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1973.3.18","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449977917","blogTitle":"을지로 상가 임대 을지로3가 부동산 정보 힙지로 상권 전문 부동산","category":"핵심상권상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 5,000만 원 / 월세 450만 원"},
+    {"id":"listing-015","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"112.2m²(34평)","floor":"1층/5층","deposit":"1억 5,000만 원","rent":"700만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1983.2.26","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449969293","blogTitle":"명동 식당 임대 월세 합리적 전면 좋은 명동 식당 매매 상가 월세 시세는","category":"명동상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 1억 5,000만 원 / 월세 700만 원"},
+    {"id":"listing-016","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"19.8m²","floor":"1층/4층","deposit":"2,000만 원","rent":"200만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생시설","approvalDate":"1966.8.31","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224449955548","blogTitle":"명동 상가 월세 가성비 최고의 자리! 명동에서 이 월세 가능?","category":"명동상가임대","source":"md_woori","date":"2026-10-22","status":"active","sample":false,"createdAt":1792627200000,"price":"보증금 2,000만 원 / 월세 200만 원"},
+    {"id":"listing-017","title":"종로구 관철동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 관철동","area":"150.5㎡","floor":"1 / 4층","deposit":"1억 5,000만 원","rent":"1,600만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1958.4.8","moveIn":"2026년 10월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-017-1.jpg","listings/listing-017-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224449203031","blogTitle":"종각역 상가 임대 관철동 상가 부동산 권리금 월세 합리적이게","category":"종로임대추천매물","source":"madamreale","date":"2026-10-21","status":"active","sample":false,"createdAt":1792540800000,"price":"보증금 1억 5,000만 원 / 월세 1,600만 원"},
+    {"id":"listing-018","title":"중구 충무로2가 상가","type":"상가·점포","deal":"월세","place":"중구 충무로2가","area":"114.08m²(약 35평)","floor":"","deposit":"1억 원","rent":"770만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1961.12.20","moveIn":"2026년 6월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-018-1.jpg","listings/listing-018-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224440274699","blogTitle":"명동 점포 매매 명동 식당 임대 양도양수 순수익 2800만 풀오토 운영중 매출공개 가능","category":"중구명동임대추천","source":"madamreale","date":"2026-10-13","status":"active","sample":false,"createdAt":1791849600000,"price":"보증금 1억 원 / 월세 770만 원"},
+    {"id":"listing-019","title":"종로구 통인동 3층 상가","type":"상가·점포","deal":"월세","place":"종로구 통인동","area":"208.19m²(약 73평 / 실사용면적)","floor":"3층 전층 통임대/","deposit":"3억 원","rent":"3,000만 원","salePrice":"","premium":"없음","maintenance":"실비","usage":"2종근린생활시설","approvalDate":"1970.2.15","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-019-1.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224429469731","blogTitle":"경복궁역 상가 임대 서촌 권리금 월세 시세 및 무권리 추천 매물까지","category":"종로임대추천매물","source":"madamreale","date":"2026-10-02","status":"active","sample":false,"createdAt":1790899200000,"price":"보증금 3억 원 / 월세 3,000만 원"},
+    {"id":"listing-020","title":"중구 충무로2가 4층~6층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로2가","area":"377.76m²(약 114평 / 전용면적 318m²)","floor":"4층~6층 /7층","deposit":"3억 원","rent":"3,000만 원","salePrice":"","premium":"","maintenance":"270만 원","usage":"1종근린생활시설","approvalDate":"1996.4.24","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 3개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-020-1.jpg","listings/listing-020-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224429576552","blogTitle":"명동 초역세권 병원/의원 추천: 명동상가 임대 무권리","category":"중구명동임대추천","source":"madamreale","date":"2026-10-02","status":"active","sample":false,"createdAt":1790899200000,"price":"보증금 3억 원 / 월세 3,000만 원"},
+    {"id":"listing-021","title":"중구 명동2가 1~2층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"133.24m²(약 40평)","floor":"1~2층 / 4층","deposit":"4억 원","rent":"3,500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생활시설","approvalDate":"1957.10.01","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224428028439","blogTitle":"명동 점포 임대 : 화장품 약국 의류 판매점 옷가게 등 추천하고 싶은 1~2층 점포 안내드립니다.","category":"명동상가임대","source":"md_woori","date":"2026-10-01","status":"active","sample":false,"createdAt":1790812800000,"price":"보증금 4억 원 / 월세 3,500만 원"},
+    {"id":"listing-022","title":"중구 충무로1가 2층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로1가","area":"58.13m²(약 17.5평)","floor":"2층/4층","deposit":"4,000만 원","rent":"420만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1957.12.0","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224428002673","blogTitle":"명동 부동산 정보 2층 상가 식당 카페 판매점 소형평수 간판 노출 좋음 명동점포","category":"명동상가임대","source":"md_woori","date":"2026-10-01","status":"active","sample":false,"createdAt":1790812800000,"price":"보증금 4,000만 원 / 월세 420만 원"},
+    {"id":"listing-023","title":"종로구 팔판동 지상 1층","type":"매매·건물","deal":"매매","place":"종로구 팔판동","area":"대지 76㎡ / 연면적 39.67㎡","floor":"지상 1층 단층건(통건물 전체)","deposit":"","rent":"","salePrice":"18억 원","premium":"","maintenance":"","usage":"제1종근린생활시설","approvalDate":"1941년 1월 18일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224428016038","blogTitle":"삼청동 부동산 : 종로구 팔판동 한옥 매매 10억원대 인테리어 굿! 바로 사업 시작해도 되는 공실인 근생 매매","category":"빌딩투자추천","source":"md_woori","date":"2026-10-01","status":"active","sample":false,"createdAt":1790812800000,"price":"매매가 18억 원"},
+    {"id":"listing-024","title":"중구 명동2가 3층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"188.43m²(약57평)","floor":"3층 통건물","deposit":"3억 원","rent":"3,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"2종 근린생활시설","approvalDate":"1958.4.30","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224428022735","blogTitle":"명동우리부동산 단독 보유 명동 3층 통건물 임대 매물 식당으로 추천드림","category":"명동상가임대","source":"md_woori","date":"2026-10-01","status":"active","sample":false,"createdAt":1790812800000,"price":"보증금 3억 원 / 월세 3,000만 원"},
+    {"id":"listing-025","title":"중구 명동2가 1~4층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"1층~4층 236.96㎡ (1층 면적 66.08㎡)","floor":"1~4 / 4층","deposit":"4억 원","rent":"3,500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1957.9.20","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 없음 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-025-1.jpg","listings/listing-025-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224426307936","blogTitle":"명동상가 부동산 정보 : 권리금과 월세 골목마다 어떻게 다를까? 대량으로 쇼핑하는 상권, 명동 밖에 없다!","category":"중구명동임대추천","source":"madamreale","date":"2026-09-30","status":"active","sample":false,"createdAt":1790726400000,"price":"보증금 4억 원 / 월세 3,500만 원"},
+    {"id":"listing-026","title":"중구 충무로2가 1-2층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로2가","area":"340.08m²(1층 51평 2층 51평)","floor":"1-2 / 5층","deposit":"4억 원","rent":"3,000만 원","salePrice":"","premium":"","maintenance":"실비","usage":"근린생활시설","approvalDate":"1996.12.2","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 북향 / 화장실 없음 / 방 없음 /화장실1개","memo":"","youtube":"","photo":"","photos":["listings/listing-026-1.jpg","listings/listing-026-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224425824380","blogTitle":"명동 상가 임대 매물 명동 안테나샵 1층 대형평수 권리금 의류매장 추천","category":"중구명동임대추천","source":"madamreale","date":"2026-09-29","status":"active","sample":false,"createdAt":1790640000000,"price":"보증금 4억 원 / 월세 3,000만 원"},
+    {"id":"listing-027","title":"종로구 재동 지하 1~4층 상가","type":"상가·점포","deal":"월세","place":"종로구 재동","area":"470.25m²(약 층별 30평)","floor":"지하1 ~4/ 4층","deposit":"10억 원","rent":"1억 원","salePrice":"","premium":"","maintenance":"실비","usage":"근린생활시설","approvalDate":"1984.11.3","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 없음 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224426341160","blogTitle":"안국역 상가 임대 : 북촌 상가 월세, 권리금 시세 무권리는? 총정리! 안국 상가 점포 전문 부동산 엄선한 물건","category":"종로임대추천매물","source":"madamreale","date":"2026-09-29","status":"active","sample":false,"createdAt":1790640000000,"price":"보증금 10억 원 / 월세 1억 원"},
+    {"id":"listing-028","title":"경기도 고양시 일산동구 장항동 통건물","type":"매매·건물","deal":"매매","place":"경기도 고양시 일산동구 장항동","area":"대지 685.42㎡ / 연면적 4587㎡","floor":"지하2층 ~ 지상 10층 (통건물 전체)","deposit":"","rent":"","salePrice":"230억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"2005년 0월 0일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224420985572","blogTitle":"일산 건물 매매 안정적 임차수요 역세권 법조빌딩","category":"빌딩건물투자물건","source":"madamreale","date":"2026-09-28","status":"active","sample":false,"createdAt":1790553600000,"price":"매매가 230억 원"},
+    {"id":"listing-029","title":"종로구 내자동 통건물","type":"매매·건물","deal":"매매","place":"종로구 내자동","area":"대지 307.89㎡ / 연면적 657.18㎡","floor":"지하 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"130억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"사용승인일 없음","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224420968800","blogTitle":"경복궁역 빌딩 매매 종로구 대로변 호스텔 가능","category":"빌딩건물투자물건","source":"madamreale","date":"2026-09-27","status":"active","sample":false,"createdAt":1790467200000,"price":"매매가 130억 원"},
+    {"id":"listing-030","title":"강북구 미아동 통건물","type":"매매·건물","deal":"매매","place":"강북구 미아동","area":"대지 548㎡ / 연면적 2666.57㎡","floor":"지하2층 ~ 지상 6층 (통건물 전체)","deposit":"","rent":"","salePrice":"150억 원","premium":"","maintenance":"","usage":"제1종 근린생활시설","approvalDate":"1996년 2월 1일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224420946712","blogTitle":"강북구 빌딩 미아동 역세권 코너 건물 배후수요 굿!","category":"빌딩건물투자물건","source":"madamreale","date":"2026-09-23","status":"active","sample":false,"createdAt":1790121600000,"price":"매매가 150억 원"},
+    {"id":"listing-031","title":"종로구 가회동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 가회동","area":"65.3m²(약 19.8평)","floor":"1층/3층","deposit":"1억 5,000만 원","rent":"1,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1994.9.17","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224420898802","blogTitle":"가회동 상가 북촌 월세 외국인관광객 상권 굿!","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-23","status":"active","sample":false,"createdAt":1790121600000,"price":"보증금 1억 5,000만 원 / 월세 1,000만 원"},
+    {"id":"listing-032","title":"중구 명동2가 1~5층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"355.05m²","floor":"1~5층 통건물","deposit":"10억 원","rent":"1억 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1964.9.30.","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224420887353","blogTitle":"명동 중앙로 상가 임대 가장 좋은 자리 통건물 월세","category":"명동상가임대","source":"md_woori","date":"2026-09-23","status":"active","sample":false,"createdAt":1790121600000,"price":"보증금 10억 원 / 월세 1억 원"},
+    {"id":"listing-033","title":"중구 필동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 필동2가","area":"42.9m²(약 13평)","floor":"1층 / 3층","deposit":"2,500만 원","rent":"250만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생활시설","approvalDate":"1968.8.5","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 북향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224413674820","blogTitle":"충무로 상가 월세 13평 1층 충무로역 부동산","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-16","status":"active","sample":false,"createdAt":1789516800000,"price":"보증금 2,500만 원 / 월세 250만 원"},
+    {"id":"listing-034","title":"중구 명동2가 1~2층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"250.8m²(약 76평)","floor":"1~2층 / 13층","deposit":"13억 원","rent":"1억 3,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"제1종근린생활시설","approvalDate":"1969.5.10","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224410089356","blogTitle":"명동 상가 임대 핵심입지 코너 대형 브랜드 추천 매장","category":"명동상가임대","source":"md_woori","date":"2026-09-13","status":"active","sample":false,"createdAt":1789257600000,"price":"보증금 13억 원 / 월세 1억 3,000만 원"},
+    {"id":"listing-035","title":"종로구 숭인동 통건물","type":"매매·건물","deal":"매매","place":"종로구 숭인동","area":"대지 99.2㎡ / 연면적 479.33㎡","floor":"지하 1층 ~ 지상 4층 (통건물 전체)","deposit":"","rent":"","salePrice":"44억 원","premium":"","maintenance":"","usage":"영업용(근린생활시설)","approvalDate":"1971년 7월 24일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224410104865","blogTitle":"종로구 호스텔 가능 매물 동묘앞역 초역세권 숭인동 빌딩매매","category":"호스텔/모텔","source":"md_woori","date":"2026-09-13","status":"active","sample":false,"createdAt":1789257600000,"price":"매매가 44억 원"},
+    {"id":"listing-036","title":"중구 다동 1층 상가","type":"상가·점포","deal":"월세","place":"중구 다동","area":"318.27m²(약 96.4평)","floor":"1층 / 17 층","deposit":"6,000만 원","rent":"430만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"업무시설","approvalDate":"1986.11.18","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224410028574","blogTitle":"다동 상가 임대 월세 권리금 을지로입구역 상가 임대","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-13","status":"active","sample":false,"createdAt":1789257600000,"price":"보증금 6,000만 원 / 월세 430만 원"},
+    {"id":"listing-037","title":"종로구 누하동 통건물","type":"매매·건물","deal":"매매","place":"종로구 누하동","area":"대지 15.4㎡ / 연면적 33.06㎡","floor":"지상 1층 ~ 지상 2층 (통건물 전체)","deposit":"","rent":"","salePrice":"8억 원","premium":"","maintenance":"","usage":"영업용(현 판매점 / 위반건축물있음. 해소 중 )","approvalDate":"1961년 5월 15일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224410023650","blogTitle":"서촌 꼬마빌딩 초소형 매매 누하동 근생 10억이하","category":"빌딩투자추천","source":"md_woori","date":"2026-09-13","status":"active","sample":false,"createdAt":1789257600000,"price":"매매가 8억 원"},
+    {"id":"listing-038","title":"종로구 통인동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 통인동","area":"약 2평 내외","floor":"건축물대장 없음 1층/4층","deposit":"3,000만 원","rent":"250만 원","salePrice":"","premium":"","maintenance":"실비","usage":"없음","approvalDate":"확인불가","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224410096257","blogTitle":"서촌 상가 무권리 소형매장 코너입지 2평 소형매물","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-13","status":"active","sample":false,"createdAt":1789257600000,"price":"보증금 3,000만 원 / 월세 250만 원"},
+    {"id":"listing-039","title":"중구 명동2가 1~5층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"1층 69.42m²(약 20.8평)","floor":"1~5 / 5층 통건물임대","deposit":"10억 원","rent":"1억 원","salePrice":"","premium":"","maintenance":"실비","usage":"근린생활시설","approvalDate":"1954.1.30","moveIn":"2026년 6월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-039-1.jpg","listings/listing-039-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224408560226","blogTitle":"명동 상가 임대 추천 명동중앙로 핵심 입지 선점하기","category":"중구명동임대추천","source":"madamreale","date":"2026-09-11","status":"active","sample":false,"createdAt":1789084800000,"price":"보증금 10억 원 / 월세 1억 원"},
+    {"id":"listing-040","title":"종로구 관철동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 관철동","area":"56.7m²(약 17평)","floor":"1층 / 5층","deposit":"3,000만 원","rent":"445만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생시설","approvalDate":"2022.5.18","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224399431742","blogTitle":"관철동 상가 임대 코너자리 강추 종각역 상가 월세","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-03","status":"active","sample":false,"createdAt":1788393600000,"price":"보증금 3,000만 원 / 월세 445만 원"},
+    {"id":"listing-041","title":"중구 명동2가 지하 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"200m²","floor":"지하1층 / 5층","deposit":"4,000만 원","rent":"372만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"","usage":"2종 근린생활시설","approvalDate":"1983.2.26","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음 /","memo":"월세에 관리비·부가세 포함","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224399422087","blogTitle":"명동 상가 월세 임대 명동부동산 추천물건","category":"명동상가임대","source":"md_woori","date":"2026-09-03","status":"active","sample":false,"createdAt":1788393600000,"price":"보증금 4,000만 원 / 월세 372만 원"},
+    {"id":"listing-042","title":"종로구 종로5가 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 종로5가","area":"23.2m²(약 7평)","floor":"1층/ 2층","deposit":"2,000만 원","rent":"197만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"영업","approvalDate":"알수없음","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224399441499","blogTitle":"광장시장 월세 상가임대 권리금 시세 잘아는 곳으로","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-03","status":"active","sample":false,"createdAt":1788393600000,"price":"보증금 2,000만 원 / 월세 197만 원"},
+    {"id":"listing-043","title":"중구 태평로1가 2층 상가","type":"상가·점포","deal":"월세","place":"중구 태평로1가","area":"67.27m²(약 20평)","floor":"2층 / 2층","deposit":"5,000만 원","rent":"330만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1944.5.1","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224397288630","blogTitle":"광화문 상가 월세 2층 코너 건물 상가임대","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-01","status":"active","sample":false,"createdAt":1788220800000,"price":"보증금 5,000만 원 / 월세 330만 원"},
+    {"id":"listing-044","title":"종로구 재동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 재동","area":"32m²( 약 10평)","floor":"1층 / 1층","deposit":"1억 원","rent":"400만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"알수없음","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224397297880","blogTitle":"안국역 상가 월세 안국동 재동 부동산 임대 정보","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-01","status":"active","sample":false,"createdAt":1788220800000,"price":"보증금 1억 원 / 월세 400만 원"},
+    {"id":"listing-045","title":"동대문구 신설동 지상 1층","type":"매매·건물","deal":"매매","place":"동대문구 신설동","area":"대지 131.67㎡ / 연면적 89.45㎡","floor":"지상 1층","deposit":"","rent":"","salePrice":"10억 5,000만 원","premium":"","maintenance":"","usage":"주택 (매도시 근생으로 용도변경)","approvalDate":"1965년 8월 31일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224397520013","blogTitle":"한옥체험업 동대문구 평당 2000만원대 한옥 매매","category":"호스텔/모텔","source":"md_woori","date":"2026-09-01","status":"active","sample":false,"createdAt":1788220800000,"price":"매매가 10억 5,000만 원"},
+    {"id":"listing-046","title":"용산구 동자동 1층 상가","type":"상가·점포","deal":"월세","place":"용산구 동자동","area":"16m²(약 5평)","floor":"1층 / 6 층","deposit":"1,500만 원","rent":"70만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"2000.8","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 외부 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224397294087","blogTitle":"서울역 상가 월세 후암삼거리 인접 저렴한 테이크아웃매장","category":"핵심상권상가임대","source":"md_woori","date":"2026-09-01","status":"active","sample":false,"createdAt":1788220800000,"price":"보증금 1,500만 원 / 월세 70만 원"},
+    {"id":"listing-047","title":"종로구 창신동 통건물","type":"매매·건물","deal":"매매","place":"종로구 창신동","area":"대지 75.6㎡ / 연면적 76㎡","floor":"지상 1층 ~ 지상 2층 (통건물 전체)","deposit":"","rent":"","salePrice":"20억 원","premium":"","maintenance":"","usage":"영업용(현 여관 운영중)","approvalDate":"확인불가","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224397273869","blogTitle":"동대문역 여관 매매 중구 호스텔 종로구 호스텔 20억","category":"호스텔/모텔","source":"md_woori","date":"2026-09-01","status":"active","sample":false,"createdAt":1788220800000,"price":"매매가 20억 원"},
+    {"id":"listing-048","title":"중구 충무로3가 통건물","type":"매매·건물","deal":"매매","place":"중구 충무로3가","area":"대지 16.5㎡ / 연면적 ㎡","floor":"지상 1층 ~ 지상 2층","deposit":"","rent":"","salePrice":"7억 원","premium":"","maintenance":"","usage":"2종근린생활시설","approvalDate":"알수없음","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224395982084","blogTitle":"[매매] 충무로 꼬마빌딩 7억 대! 세운재정비촉진지구 소액 투자 매물충무로역 건물 매매 10억이하 중구 꼬마빌딩 극소형 실투 2억이하 근생","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-31","status":"active","sample":false,"createdAt":1788134400000,"price":"매매가 7억 원"},
+    {"id":"listing-049","title":"종로구 화동 빌딩","type":"매매·건물","deal":"매매","place":"종로구 화동","area":"86.0㎡ (1종일반주거지역)","floor":"","deposit":"","rent":"","salePrice":"21억 원","premium":"","maintenance":"","usage":"토지 / 대","approvalDate":"","moveIn":"","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224396039521","blogTitle":"종로구 북촌 삼청동 관광지 토지 매매 신축으로 핫플만들 수 있는 나대지 평당 8000만원대","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-31","status":"active","sample":false,"createdAt":1788134400000,"price":"매매가 21억 원"},
+    {"id":"listing-050","title":"종로구 관철동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 관철동","area":"72.42m²","floor":"1층 / 5층","deposit":"5,000만 원","rent":"400만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"점포","approvalDate":"알 수 없음","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224392046967","blogTitle":"관철동 상가 월세 권리금 월세 저렴한 식당 야장있음","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-27","status":"active","sample":false,"createdAt":1787788800000,"price":"보증금 5,000만 원 / 월세 400만 원"},
+    {"id":"listing-051","title":"중구 저동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 저동2가","area":"82.42m²(약25평)","floor":"1층","deposit":"7,000만 원","rent":"290만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생활시설","approvalDate":"1999.12.30","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224392042391","blogTitle":"힙지로 상가 임대 25평 7000/290 권리있음 을지로3가 상가임대","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-27","status":"active","sample":false,"createdAt":1787788800000,"price":"보증금 7,000만 원 / 월세 290만 원"},
+    {"id":"listing-052","title":"종로구 효제동 지상 1층","type":"매매·건물","deal":"매매","place":"종로구 효제동","area":"대지 67.1㎡ / 연면적 31.812㎡","floor":"지상 1층 (통건물 전체)","deposit":"","rent":"","salePrice":"12억 원","premium":"","maintenance":"","usage":"일반음식점","approvalDate":"확인불가","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224391965541","blogTitle":"서울 종로 10억대 꼬마빌딩 급매 근생 매매 평당 5000만대","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-27","status":"active","sample":false,"createdAt":1787788800000,"price":"매매가 12억 원"},
+    {"id":"listing-053","title":"용산구 동자동 1층 사무실","type":"사무실","deal":"월세","place":"용산구 동자동","area":"69.3m²(약 21평)","floor":"1층 / 2층","deposit":"3,000만 원","rent":"200만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생시설","approvalDate":"알수없음","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224392024369","blogTitle":"서울역 오피스빌딩 앞 커피숍자리","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-27","status":"active","sample":false,"createdAt":1787788800000,"price":"보증금 3,000만 원 / 월세 200만 원"},
+    {"id":"listing-054","title":"중구 저동2가 지상 1~2층 상가","type":"상가·점포","deal":"월세","place":"중구 저동2가","area":"318.27m²(약 96.4평)","floor":"지상 1~2층","deposit":"5,000만 원","rent":"450만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종 근린생활시설","approvalDate":"없음","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224392033059","blogTitle":"을지로3가역 사거리 통건물 임대 간판노출 굿","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-27","status":"active","sample":false,"createdAt":1787788800000,"price":"보증금 5,000만 원 / 월세 450만 원"},
+    {"id":"listing-055","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"89.26m²(약 28평)","floor":"1층 / 총 4층","deposit":"10억 원","rent":"8,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생활시설","approvalDate":"1956.11.30.","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 없음 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-055-1.jpg","listings/listing-055-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224390945542","blogTitle":"명동 상가 월세 권리금 시세 정확하게 알려드림","category":"중구명동임대추천","source":"madamreale","date":"2026-08-26","status":"active","sample":false,"createdAt":1787702400000,"price":"보증금 10억 원 / 월세 8,000만 원"},
+    {"id":"listing-056","title":"종로구 연건동 통건물","type":"매매·건물","deal":"매매","place":"종로구 연건동","area":"대지 481.7㎡ / 연면적 1999.49㎡","floor":"지하2층 ~ 지상 7층 (통건물 전체)","deposit":"","rent":"","salePrice":"145억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"2017년 3월 16일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224388458218","blogTitle":"종로구 대로변 빌딩 매매 사옥 적합 직접사용 가능","category":"빌딩투자추천","source":"md_woori","date":"2026-08-24","status":"active","sample":false,"createdAt":1787529600000,"price":"매매가 145억 원"},
+    {"id":"listing-057","title":"강북구 미아동 통건물","type":"매매·건물","deal":"매매","place":"강북구 미아동","area":"대지 548㎡ / 연면적 2666.57㎡","floor":"지하2층 ~ 지상 6층 (통건물 전체)","deposit":"","rent":"","salePrice":"150억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1997.6.13.","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224388498461","blogTitle":"미아동 코너 건물 수익률 상속물건 노후대비 최고","category":"빌딩투자추천","source":"md_woori","date":"2026-08-24","status":"active","sample":false,"createdAt":1787529600000,"price":"매매가 150억 원"},
+    {"id":"listing-058","title":"경기도 고양시 일산동구 장항동 통건물","type":"매매·건물","deal":"매매","place":"경기도 고양시 일산동구 장항동","area":"대지 686.7㎡ / 연면적 4597.25㎡","floor":"지하 2층 ~ 지상 10층 (통건물 전체)","deposit":"","rent":"","salePrice":"230억 원","premium":"","maintenance":"","usage":"업무시설","approvalDate":"2003년 4월 4일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224388490872","blogTitle":"일산 장항동 법조빌딩 매매 230억원","category":"빌딩투자추천","source":"md_woori","date":"2026-08-24","status":"active","sample":false,"createdAt":1787529600000,"price":"매매가 230억 원"},
+    {"id":"listing-059","title":"종로구 원남동 통건물","type":"매매·건물","deal":"매매","place":"종로구 원남동","area":"대지 250.11㎡ / 연면적 584.09㎡","floor":"지하 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"45억 원","premium":"","maintenance":"","usage":"근린생활시설 /창고시설","approvalDate":"2001년 12월 31일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224384911101","blogTitle":"종로구 호스텔 평당 5900만원 관광객 선호 지역 +인허가 검토 완!","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-20","status":"active","sample":false,"createdAt":1787184000000,"price":"매매가 45억 원"},
+    {"id":"listing-060","title":"중구 충무로5가 통건물","type":"매매·건물","deal":"매매","place":"중구 충무로5가","area":"대지 197㎡ / 연면적 463.9㎡","floor":"지상 1층 ~ 지상 4층 (통건물 전체)","deposit":"","rent":"","salePrice":"48억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1999년 6월 11일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224384886147","blogTitle":"충무로역 인근 꼬마빌딩 호스텔 인허가 알짜배기","category":"호스텔/모텔","source":"md_woori","date":"2026-08-20","status":"active","sample":false,"createdAt":1787184000000,"price":"매매가 48억 원"},
+    {"id":"listing-061","title":"종로구 내자동 통건물","type":"매매·건물","deal":"매매","place":"종로구 내자동","area":"대지 308.7㎡ / 연면적 657.18㎡","floor":"지하 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"130억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"확인불가","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224384592601","blogTitle":"경복궁역 호스텔 매매 종로구 모텔 숙박업 허가 가능!","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-20","status":"active","sample":false,"createdAt":1787184000000,"price":"매매가 130억 원"},
+    {"id":"listing-062","title":"종로구 당주동 1층 상가","type":"상가·점포","deal":"월세","place":"종로구 당주동","area":"318.27m²(약 96.4평)","floor":"1층 / 10","deposit":"2억 원","rent":"1,300만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"123만 원","usage":"근린생활시설","approvalDate":"1983.6.10","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224381524995","blogTitle":"광화문 상가 임대 권리있음 핵심입지 35평","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-17","status":"active","sample":false,"createdAt":1786924800000,"price":"보증금 2억 원 / 월세 1,300만 원"},
+    {"id":"listing-063","title":"중구 저동2가 1층 사무실","type":"사무실","deal":"월세","place":"중구 저동2가","area":"92.56m²(약 28평)","floor":"1층 / 5층","deposit":"1억 원","rent":"600만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1975.3.3.","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 2개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224381533795","blogTitle":"명동 을지로 사이 오피스상권 28평 도로 좋음","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-17","status":"active","sample":false,"createdAt":1786924800000,"price":"보증금 1억 원 / 월세 600만 원"},
+    {"id":"listing-064","title":"중구 을지로3 1층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로3","area":"82.36m²(약 25평)","floor":"1층 / 4층","deposit":"6,000만 원","rent":"500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"점포","approvalDate":"확인불가","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 / 북향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224381530959","blogTitle":"을지로3가역 바로 앞 점포! 상가 임대 코너자리","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-17","status":"active","sample":false,"createdAt":1786924800000,"price":"보증금 6,000만 원 / 월세 500만 원"},
+    {"id":"listing-065","title":"중구 을지로3가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로3가","area":"67.01m²(약 20평)","floor":"1층 /3","deposit":"5,000만 원","rent":"400만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"영업","approvalDate":"1956.9.15","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 /서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224381528367","blogTitle":"을지로 상가 임대 힙지로 을지로3가 먹자골목","category":"핵심상권상가임대","source":"md_woori","date":"2026-08-17","status":"active","sample":false,"createdAt":1786924800000,"price":"보증금 5,000만 원 / 월세 400만 원"},
+    {"id":"listing-066","title":"중구 충무로1가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로1가","area":"141.92m²","floor":"1층 / 4","deposit":"5억 원","rent":"3,500만 원","salePrice":"","premium":"","maintenance":"실비","usage":"1종근린생시설","approvalDate":"1957.8.30","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380131012","blogTitle":"명동 1층 상가 임대 43평 권리금 있음 관광객 선호입지","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 5억 원 / 월세 3,500만 원"},
+    {"id":"listing-067","title":"중구 을지로4가 통건물","type":"매매·건물","deal":"매매","place":"중구 을지로4가","area":"대지 445.3㎡ / 연면적 1121.32㎡","floor":"지상 1층 ~ 지상 4층 (건물 2동)","deposit":"","rent":"","salePrice":"85억 원","premium":"","maintenance":"","usage":"영업 및 주택 (용도변경후매도가능)","approvalDate":"1971년 12월 23일","moveIn":"명도가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380156635","blogTitle":"을지로 건물 매매 꼬마빌딩 85억원 호스텔가능","category":"빌딩투자추천","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"매매가 85억 원"},
+    {"id":"listing-068","title":"중구 충무로1가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로1가","area":"69.3m²","floor":"1층 / 6","deposit":"2억 원","rent":"1,300만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"1종근린생시설","approvalDate":"확인불가","moveIn":"2026년 8월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380138604","blogTitle":"명동 상가 월세 합리적인 명동역세권 상가 추천합니다.","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 2억 원 / 월세 1,300만 원"},
+    {"id":"listing-069","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"46.42m² (약 14평)","floor":"1층 / 2층","deposit":"3억 원","rent":"3,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"영업","approvalDate":"확인불가","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 없음 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380123658","blogTitle":"명동 상가 임대 \"실매물\" 3억원 /3000만원 /권리금 있음","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 3억 원 / 월세 3,000만 원"},
+    {"id":"listing-070","title":"종로구 종로5가 통건물","type":"매매·건물","deal":"매매","place":"종로구 종로5가","area":"대지 95.2㎡ / 연면적 183.8㎡","floor":"지상 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"33억 원","premium":"","maintenance":"","usage":"영업용(현 모텔 운영중)","approvalDate":"1963년 8월 6일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-070-1.jpg","listings/listing-070-2.jpg"],"blogUrl":"https://blog.naver.com/md_woori/224380158413","blogTitle":"종로 모텔 매매 숙박업 허가 초역세권 관광객 다수","category":"호스텔/모텔","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"매매가 33억 원"},
+    {"id":"listing-071","title":"종로구 재동 지상 1층","type":"매매·건물","deal":"매매","place":"종로구 재동","area":"대지 63.8㎡ / 연면적 42.64㎡","floor":"지상 1층","deposit":"","rent":"","salePrice":"20억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"확인불가","moveIn":"2026년 5월 이후(명도예정)","conditions":"주차 불가 / 남향 / 화장실 각층 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380160001","blogTitle":"서울 20억 이하 꼬마빌딩 추천","category":"빌딩투자추천","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"매매가 20억 원"},
+    {"id":"listing-072","title":"중구 명동2가 통건물","type":"매매·건물","deal":"매매","place":"중구 명동2가","area":"대지 67.1㎡ / 연면적 188.43㎡","floor":"지상 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"80억 원","premium":"","maintenance":"","usage":"상가(영업용)","approvalDate":"1958년 4월 30일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-072-1.jpg","listings/listing-072-2.jpg"],"blogUrl":"https://blog.naver.com/md_woori/224380150371","blogTitle":"명동 꼬마빌딩 80억원 수익률 4%이상 공실걱정없음","category":"빌딩투자추천","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"매매가 80억 원"},
+    {"id":"listing-073","title":"중구 충무로1가 지하 1층~1층 상가","type":"상가·점포","deal":"월세","place":"중구 충무로1가","area":"94.68m²","floor":"지하1층~1층 / 4","deposit":"3억 원","rent":"2,000만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시","approvalDate":"1957.12월","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380136621","blogTitle":"명동 상가 임대 로컬만이 가진 정보력 /","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 3억 원 / 월세 2,000만 원"},
+    {"id":"listing-074","title":"중구 명동2가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동2가","area":"66.48m² (약 20평)","floor":"1층 / 4","deposit":"2억 원","rent":"2,500만 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1956.11.30","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 서향 / 화장실 0개 / 방 없음","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/md_woori/224380133845","blogTitle":"명동 상가 임대 보증금 2억 월2500만원 권리금있음","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 2억 원 / 월세 2,500만 원"},
+    {"id":"listing-075","title":"중구 명동1가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 명동1가","area":"1층 코너 554.17m²(약 168평)","floor":"1층 / 5층","deposit":"27억 원","rent":"1억 5,000만 원","salePrice":"","premium":"수억원~10억","maintenance":"1,000만 원","usage":"근린생활시설","approvalDate":"1972.3.22","moveIn":"2026년 9월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 층별 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-075-1.jpg","listings/listing-075-2.jpg"],"blogUrl":"https://blog.naver.com/md_woori/224380146402","blogTitle":"명동 상가 임대 무권리 대형평수 168평","category":"명동상가임대","source":"md_woori","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"보증금 27억 원 / 월세 1억 5,000만 원"},
+    {"id":"listing-076","title":"종로구 신문로1가 통건물","type":"매매·건물","deal":"매매","place":"종로구 신문로1가","area":"대지 234평 / 연면적 6861.94㎡","floor":"지하 2층 ~ 지상 9층","deposit":"","rent":"","salePrice":"600억 원","premium":"","maintenance":"","usage":"근린생활시","approvalDate":"1971년 12월 16일","moveIn":"2026년 12월 명도 협의","conditions":"주차장이 부족한 도심 상권에서 현재 주차장 +@ 설계도 가능할 수 잇는데요.","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224380109253","blogTitle":"광화문 빌딩 매매 호텔 리모델링 명도 협의 가능","category":"빌딩건물투자물건","source":"madamreale","date":"2026-08-16","status":"active","sample":false,"createdAt":1786838400000,"price":"매매가 600억 원"},
+    {"id":"listing-077","title":"종로구 창신동 통건물","type":"매매·건물","deal":"매매","place":"종로구 창신동","area":"대지 222.5㎡ / 연면적 653.83㎡","floor":"지하 1층 ~ 지상 4층","deposit":"","rent":"","salePrice":"53억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1969년 12월 11일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-077-1.jpg","listings/listing-077-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224337813608","blogTitle":"종로구 호스텔 매매 용도변경 가능한 서울 꼬마빌딩","category":"빌딩건물투자물건","source":"madamreale","date":"2026-07-06","status":"active","sample":false,"createdAt":1783296000000,"price":"매매가 53억 원"},
+    {"id":"listing-078","title":"중구 충무로5가 통건물","type":"매매·건물","deal":"매매","place":"중구 충무로5가","area":"대지 197.4㎡ / 연면적 463.9㎡","floor":"지상 1층 ~ 지상 4층 +옥탑","deposit":"","rent":"","salePrice":"49억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1999년 6월 11일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-078-1.jpg","listings/listing-078-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224331879976","blogTitle":"서울 중구 꼬마빌딩 호스텔 리모델링 8000만원대 건물 매매","category":"빌딩건물투자물건","source":"madamreale","date":"2026-06-30","status":"active","sample":false,"createdAt":1782777600000,"price":"매매가 49억 원"},
+    {"id":"listing-079","title":"종로구 재동 지하 1층~1층 상가","type":"상가·점포","deal":"월세","place":"종로구 재동","area":"202.89m²(약 61평)","floor":"지하1층~1층 / 4층","deposit":"1억 5,000만 원","rent":"1,100만 원","salePrice":"","premium":"없음","maintenance":"20만 원","usage":"전시장","approvalDate":"2019.6.3","moveIn":"2026년 6월 이후(협의)","conditions":"주차불가 / 남향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-079-1.jpg","listings/listing-079-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224330742477","blogTitle":"북촌 안국역 상가 월세 : 쇼룸 전시장 무권리 진입기회!","category":"종로임대추천매물","source":"madamreale","date":"2026-06-29","status":"active","sample":false,"createdAt":1782691200000,"price":"보증금 1억 5,000만 원 / 월세 1,100만 원"},
+    {"id":"listing-080","title":"중구 을지로3가 통건물","type":"매매·건물","deal":"매매","place":"중구 을지로3가","area":"대지 131.2㎡ / 연면적 256.31㎡","floor":"지상 1층 ~ 지상 2층 (통건물 전체)","deposit":"","rent":"","salePrice":"90억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1983년 11월 2일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-080-1.jpg","listings/listing-080-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224325867351","blogTitle":"[중구 빌딩 매매] 을지로 초역세권 힙지로 직접사용가능","category":"빌딩건물투자물건","source":"madamreale","date":"2026-06-24","status":"active","sample":false,"createdAt":1782259200000,"price":"매매가 90억 원"},
+    {"id":"listing-081","title":"중구 명동2가 통건물","type":"매매·건물","deal":"매매","place":"중구 명동2가","area":"대지 121.67㎡ / 연면적 154.64㎡","floor":"지상 1층 ~ 지상 2층 (통건물 전체)","deposit":"","rent":"","salePrice":"200억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"1933년 8월 25일","moveIn":"","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-081-1.jpg","listings/listing-081-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224319698460","blogTitle":"[명동 빌딩] 명동 건물 매매 투자 수익률 3%대","category":"빌딩건물투자물건","source":"madamreale","date":"2026-06-18","status":"active","sample":false,"createdAt":1781740800000,"price":"매매가 200억 원"},
+    {"id":"listing-082","title":"중구 을지로3가 1층 상가","type":"상가·점포","deal":"월세","place":"중구 을지로3가","area":"56.1m²(약 17평)","floor":"1층 / 3층","deposit":"1,500만 원","rent":"220만 원","salePrice":"","premium":"","maintenance":"","usage":"점포","approvalDate":"1957 .7 .8","moveIn":"2026년 6월 이후(협의)","conditions":"주차 불가 / 동향 / 화장실 외부공용 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-082-1.jpg","listings/listing-082-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224314998587","blogTitle":"을지로3가 상가 월세 임대 을지로 부동산 권리금","category":"중구명동임대추천","source":"madamreale","date":"2026-06-13","status":"active","sample":false,"createdAt":1781308800000,"price":"보증금 1,500만 원 / 월세 220만 원"},
+    {"id":"listing-083","title":"명동8길 1~5층 상가","type":"상가·점포","deal":"월세","place":"명동8길","area":"1층 69.42m²(약 20.8평)","floor":"1~5 / 5층 통건물임대","deposit":"10억 원","rent":"1억 원","salePrice":"","premium":"있음 (유선 문의)","maintenance":"실비","usage":"근린생활시설","approvalDate":"1954.1.30","moveIn":"2026년 6월 이후(협의)","conditions":"주차불가 / 동향 / 화장실 1개 / 방 없음","memo":"","youtube":"","photo":"","photos":["listings/listing-083-1.jpg","listings/listing-083-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224313291432","blogTitle":"명동8길 메인 중앙로 최고입지 명동 상가 월세","category":"중구명동임대추천","source":"madamreale","date":"2026-06-11","status":"active","sample":false,"createdAt":1781136000000,"price":"보증금 10억 원 / 월세 1억 원"},
+    {"id":"listing-084","title":"마포구 아현동 통건물","type":"매매·건물","deal":"매매","place":"마포구 아현동","area":"대지 146.2㎡ / 연면적 509.99㎡","floor":"지하 1층 ~ 지상 8층 (통건물 전체)","deposit":"","rent":"","salePrice":"63억 원","premium":"","maintenance":"","usage":"근린생활시설","approvalDate":"2026년 1월 4일","moveIn":"","conditions":"","memo":"","youtube":"","photo":"","photos":[],"blogUrl":"https://blog.naver.com/madamreale/224309524397","blogTitle":"마포 빌딩 매매 건물 투자, 신축 직접사용 호재 정리","category":"빌딩건물투자물건","source":"madamreale","date":"2026-06-08","status":"active","sample":false,"createdAt":1780876800000,"price":"매매가 63억 원"},
+    {"id":"listing-085","title":"중구 을지로3가 통건물","type":"매매·건물","deal":"매매","place":"중구 을지로3가","area":"대지 201.7㎡ / 연면적 486.31㎡","floor":"지하 1층 ~ 지상 3층 (통건물 전체)","deposit":"","rent":"","salePrice":"87억 원","premium":"","maintenance":"","usage":"여관 일반숙박시설","approvalDate":"1974년 12월 12일","moveIn":"즉시 입주 가능 (상호 협의)","conditions":"","memo":"","youtube":"","photo":"","photos":["listings/listing-085-1.jpg","listings/listing-085-2.jpg"],"blogUrl":"https://blog.naver.com/madamreale/224303597909","blogTitle":"중구 을지로 호스텔 숙박시설 호텔 건물 매매 급매가로","category":"빌딩건물투자물건","source":"madamreale","date":"2026-06-02","status":"active","sample":false,"createdAt":1780358400000,"price":"매매가 87억 원"}
   ];
 
-  /* ---------- 저장된 매물 읽기 ---------- */
+  /* 저장된 값이 있으면 그 값으로, 없으면 공개 매물로. 사진·블로그 주소는
+     저장된 값에 없으면 공개 매물 것을 그대로 붙인다. */
+  function mergeSaved(saved, base) {
+    var out = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    for (var j in saved) if (Object.prototype.hasOwnProperty.call(saved, j)) out[j] = saved[j];
+    if (!out.photo) out.photo = base.photo || "";
+    if (!photosOf(out).length) out.photos = base.photos || [];
+    if (!clean(out.blogUrl)) out.blogUrl = base.blogUrl || "";
+    if (!clean(out.blogTitle)) out.blogTitle = base.blogTitle || "";
+    if (!clean(out.place)) out.place = base.place || "";
+    if (!clean(out.date)) out.date = base.date || "";
+    return out;
+  }
+
   function loadListings() {
-    var out = [];
+    var saved = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k || k.indexOf(LS) !== 0) continue;
         try {
           var o = JSON.parse(localStorage.getItem(k));
-          if (o && o.id && o.title) out.push(o);
+          if (o && o.id && o.title) saved[o.id] = o;
         } catch (e) { /* 깨진 값은 건너뛴다 */ }
       }
-    } catch (e) { /* 저장소를 못 읽으면 빈 목록 */ }
-    for (var p = 0; p < PUBLISHED.length; p++) {
-      var found = false;
-      for (var q = 0; q < out.length; q++) {
-        if (out[q].id === PUBLISHED[p].id) { found = true; break; }
-      }
-      if (!found) out.push(PUBLISHED[p]);
+    } catch (e) { /* 저장소를 못 읽으면 공개 매물만 */ }
+
+    var out = [];
+    var seen = {};
+    for (var n = 0; n < INITIAL_LISTINGS.length; n++) {
+      var base = INITIAL_LISTINGS[n];
+      var hit = saved[base.id];
+      out.push(hit ? mergeSaved(hit, base) : base);
+      seen[base.id] = true;
     }
+    for (var id in saved) {
+      if (Object.prototype.hasOwnProperty.call(saved, id) && !seen[id]) out.push(saved[id]);
+    }
+
     out.sort(function (a, b) {
       var ad = a.status === "done" ? 1 : 0;
       var bd = b.status === "done" ? 1 : 0;
@@ -1738,8 +1912,8 @@
 
   /* ---------- 목록 그리기 ---------- */
   function cardMarkup(l) {
-    var ph = safePhoto(l.photo);
-    var photo = ph ? '<img src="' + ph + '" alt="">' : '<span class="lph">' + typeIcon(l.type) + '</span>';
+    var shots = photosOf(l);
+    var photo = shots.length ? '<img src="' + shots[0] + '" alt="" loading="lazy">' : '<span class="lph">' + typeIcon(l.type) + '</span>';
     var badges = '<span class="badge badge-type">' + esc(l.type) + '</span>';
     if (l.deal) badges += '<span class="badge badge-deal">' + esc(l.deal) + '</span>';
     if (l.status === "done") badges += '<span class="badge badge-done">거래완료</span>';
@@ -1757,7 +1931,7 @@
     return '<button class="lcard' + (l.status === "done" ? " is-done" : "") + '" type="button" data-open-id="' + esc(l.id) + '" aria-label="' + esc(l.title) + ' 상세 보기">' +
       '<span class="lphoto">' + photo + '<span class="lbadges">' + badges + '</span></span>' +
       '<span class="lbody">' +
-      (place ? '<span class="lsub">' + esc(place) + '</span>' : '') +
+      (place && String(l.title || '').indexOf(place) === -1 ? '<span class="lsub">' + esc(place) + '</span>' : '') +
       '<span class="ltitle">' + esc(l.title) + '</span>' +
       (price ? '<span class="lprice">' + esc(price) + '</span>' : '') +
       (spec ? '<span class="lspec">' + esc(spec) + '</span>' : '') +
@@ -1776,13 +1950,62 @@
       '</div></div>';
   }
 
+  /* 처음에 보여 줄 매물 수. [매물 더 보기]를 누를 때마다 이만큼씩 더 그린다. */
+  var PAGE = 9;
+  var shown = PAGE;
+
+  function typeCount(t) {
+    var n = 0;
+    for (var i = 0; i < listings.length; i++) {
+      if (t === "전체" || listings[i].type === t) n++;
+    }
+    return n;
+  }
+
+  function renderTabs() {
+    var box = $("tabs");
+    if (!box) return;
+    var items = ["전체"].concat(TYPES);
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var t = items[i];
+      html += '<button class="tab" type="button" data-filter="' + esc(t) + '" aria-pressed="' +
+        (t === filter ? "true" : "false") + '">' + esc(t) +
+        '<span class="tab-n">' + typeCount(t) + '</span></button>';
+    }
+    box.innerHTML = html;
+  }
+
   function renderListings() {
     var grid = $("listingGrid");
     if (!grid) return;
     var list = listings.filter(function (l) {
       return filter === "전체" || l.type === filter;
     });
-    grid.innerHTML = list.length ? list.map(cardMarkup).join("") : emptyMarkup();
+    if (!list.length) {
+      grid.innerHTML = emptyMarkup();
+      updateMore(0, 0);
+      return;
+    }
+    if (shown > list.length) shown = list.length;
+    if (shown < PAGE) shown = PAGE;
+    grid.innerHTML = list.slice(0, shown).map(cardMarkup).join("");
+    updateMore(list.length, Math.min(shown, list.length));
+  }
+
+  /* [매물 더 보기] 버튼과 건수 안내 */
+  function updateMore(total, visible) {
+    var box = $("listMore");
+    var btn = $("moreBtn");
+    var note = $("moreNote");
+    if (!box || !btn || !note) return;
+    if (total <= visible) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    btn.innerHTML = '매물 더 보기' + (total - visible > 0 ? ' <b>+' + Math.min(PAGE, total - visible) + '건</b>' : '');
+    note.textContent = "전체 " + total + "건 중 " + visible + "건 표시 · 남은 " + (total - visible) + "건";
   }
 
   function syncTabs() {
@@ -1859,28 +2082,80 @@
   }
 
   /* ---------- 매물 상세 ---------- */
+  var dtShots = [];
+  var dtIndex = 0;
+
+  function showShot(i) {
+    var stage = $("dtStage");
+    if (!stage || !dtShots.length) return;
+    if (i < 0) i = 0;
+    if (i > dtShots.length - 1) i = dtShots.length - 1;
+    dtIndex = i;
+    var img = stage.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      stage.appendChild(img);
+    }
+    img.src = dtShots[i];
+    img.alt = "매물 사진 " + (i + 1);
+    var count = $("dtCount");
+    if (count) count.textContent = (i + 1) + " / " + dtShots.length;
+    var thumbs = $("dtThumbs");
+    if (thumbs) {
+      var ts = thumbs.querySelectorAll("button");
+      for (var t = 0; t < ts.length; t++) {
+        ts[t].setAttribute("aria-current", t === i ? "true" : "false");
+      }
+    }
+    var prev = $("dtPrev"), next = $("dtNext");
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === dtShots.length - 1;
+  }
+
   function openDetail(id) {
     var l = getListing(id);
     if (!l) return;
     detailId = id;
 
-    var ph = safePhoto(l.photo);
-    var photoEl = $("dtPhoto");
-    var closeBtn = $("dtClose");
-    photoEl.innerHTML = "";
-    photoEl.appendChild(closeBtn);
+    var shots = photosOf(l);
+    dtShots = shots;
+    dtIndex = 0;
 
-    var media;
-    if (ph) {
-      media = document.createElement("img");
-      media.src = ph;
-      media.alt = l.title + " 사진";
+    var stage = $("dtStage");
+    stage.innerHTML = "";
+    var count = $("dtCount");
+    var thumbs = $("dtThumbs");
+    var prev = $("dtPrev");
+    var next = $("dtNext");
+
+    if (!shots.length) {
+      var phEl = document.createElement("span");
+      phEl.className = "lph";
+      phEl.innerHTML = typeIcon(l.type);
+      stage.appendChild(phEl);
+      count.hidden = true;
+      thumbs.hidden = true;
+      prev.hidden = true;
+      next.hidden = true;
     } else {
-      media = document.createElement("span");
-      media.className = "lph";
-      media.innerHTML = typeIcon(l.type);
+      showShot(0);
+      var many = shots.length > 1;
+      count.hidden = !many;
+      prev.hidden = !many;
+      next.hidden = !many;
+      if (many) {
+        var html = "";
+        for (var i = 0; i < shots.length; i++) {
+          html += '<button type="button" data-shot="' + i + '" aria-label="' + (i + 1) + '번째 사진 보기" aria-current="' +
+            (i === 0 ? "true" : "false") + '"><img src="' + shots[i] + '" alt=""></button>';
+        }
+        thumbs.innerHTML = html;
+        thumbs.hidden = false;
+      } else {
+        thumbs.innerHTML = "";
+        thumbs.hidden = true;
+      }
     }
-    photoEl.insertBefore(media, closeBtn);
 
     var badges = '<span class="badge badge-type">' + esc(l.type) + '</span>';
     if (l.deal) badges += '<span class="badge badge-deal">' + esc(l.deal) + '</span>';
@@ -1929,6 +2204,26 @@
 
     $("dtSample").hidden = !l.sample;
 
+    /* 블로그 원문 — 있으면 보조 버튼으로 연다 */
+    var blogUrl = safeUrl(l.blogUrl);
+    var blog = $("dtBlog");
+    var blogTitle = $("dtBlogTitle");
+    var bt = clean(l.blogTitle);
+    if (bt && blogUrl) {
+      blogTitle.textContent = "블로그 글 · " + bt;
+      blogTitle.hidden = false;
+    } else {
+      blogTitle.hidden = true;
+      blogTitle.textContent = "";
+    }
+    if (blogUrl) {
+      blog.href = blogUrl;
+      blog.hidden = false;
+    } else {
+      blog.hidden = true;
+      blog.removeAttribute("href");
+    }
+
     var ytUrl = safeUrl(l.youtube);
     var yt = $("dtYt");
     if (ytUrl) {
@@ -1972,7 +2267,7 @@
 
   /* ---------- 시트 열고 닫기 ---------- */
   function anySheetOpen() {
-    return !$("detailWrap").hidden;
+    return !$("detailWrap").hidden || ($("adminWrap") && !$("adminWrap").hidden);
   }
 
   function openSheet(id) {
@@ -2001,351 +2296,47 @@
     }
   }
 
-  /* ---------- 매물 관리 ---------- */
-  function renderAdmin() {
-    var rows = [];
-    var n = listings.length;
-    $("adminCount").textContent = "등록된 매물 " + n + "건";
-
-    if (!n) {
-      $("adminRows").innerHTML = '<div class="admin-empty"><p>아직 등록한 매물이 없습니다.<br>첫 매물을 등록해 보세요.</p>' +
-        '<button class="btn btn-primary" type="button" data-new>첫 매물 등록하기</button></div>';
-      return;
-    }
-
-    listings.forEach(function (l) {
-      var ph = safePhoto(l.photo);
-      var thumb = ph ? '<img src="' + ph + '" alt="">' : typeIcon(l.type);
-      var chips = "";
-      if (l.status === "done") chips += '<span class="chip chip-done">거래완료</span>';
-      if (l.sample) chips += '<span class="chip chip-sample">예시</span>';
-      var sub = joinDot([l.type, l.deal, l.place, l.floor]);
-
-      var acts;
-      if (pendingDelete === l.id) {
-        acts = '<span class="aconfirm">삭제할까요?</span>' +
-          '<button class="abtn abtn-danger" type="button" data-act="confirm">삭제</button>' +
-          '<button class="abtn" type="button" data-act="cancel">취소</button>';
-      } else {
-        acts = '<button class="abtn" type="button" data-act="edit">수정</button>' +
-          '<button class="abtn" type="button" data-act="' + (l.status === "done" ? "active" : "done") + '">' +
-          (l.status === "done" ? "거래중으로" : "거래완료") + '</button>' +
-          '<button class="abtn abtn-danger" type="button" data-act="delete">삭제</button>';
-      }
-
-      rows.push('<div class="arow" data-id="' + esc(l.id) + '">' +
-        '<span class="athumb">' + thumb + '</span>' +
-        '<div class="ainfo">' +
-        '<p class="atitle">' + esc(l.title) + chips + '</p>' +
-        '<p class="aprice">' + esc(priceText(l)) + '</p>' +
-        (sub ? '<p class="asub">' + sub + '</p>' : '') +
-        '</div>' +
-        '<div class="aacts">' + acts + '</div>' +
-        '</div>');
-    });
-
-    $("adminRows").innerHTML = rows.join("");
-  }
-
-  function showAdminList() {
-    editingId = null;
-    pendingDelete = null;
-    pendingPhoto = null;
-    $("listingForm").hidden = true;
-    $("adminList").hidden = false;
-    renderAdmin();
-  }
-
-  function dealValue() {
-    var el = document.querySelector('input[name="l-deal"]:checked');
-    return el ? el.value : "월세";
-  }
-
-  /* 거래 방식에 따라 보증금·월세·매매가 칸을 바꾼다 */
-  function syncDeal() {
-    var deal = dealValue();
-    var isSale = deal === "매매";
-    var rentBlock = $("rentBlock");
-    rentBlock.hidden = isSale;
-    $("rentFld").hidden = deal !== "월세";
-    rentBlock.classList.toggle("single", deal !== "월세");
-    $("saleBlock").hidden = !isSale;
-    $("depLabel").textContent = deal === "전세" ? "전세 보증금" : "보증금";
-    $("priceSecTitle").textContent = isSale ? "매매가" : "임대 희망가";
-  }
-
-  function condItems() {
-    return clean($("l-cond").value).split("/").map(function (v) { return v.trim(); }).filter(Boolean);
-  }
-
-  function syncCondChips() {
-    var items = condItems();
-    var chips = document.querySelectorAll("#condChips .qchip");
-    for (var i = 0; i < chips.length; i++) {
-      var on = items.indexOf(chips[i].getAttribute("data-token")) !== -1;
-      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-  }
-
-  function startForm(id) {
-    var l = id ? getListing(id) : null;
-    editingId = l ? l.id : null;
-    pendingDelete = null;
-    pendingPhoto = l ? (l.photo || "") : "";
-
-    $("formTitle").textContent = l ? "매물 수정" : "새 매물 등록";
-
-    var deal = l && (l.deal === "전세" || l.deal === "매매") ? l.deal : "월세";
-    var deals = document.querySelectorAll('input[name="l-deal"]');
-    for (var i = 0; i < deals.length; i++) {
-      deals[i].checked = deals[i].value === deal;
-    }
-
-    /* 예전 형식(price 한 칸)으로 저장된 매물도 값이 사라지지 않게 옮겨 담는다 */
-    var depVal = l ? clean(l.deposit) : "";
-    var saleVal = l ? clean(l.salePrice) : "";
-    if (l && !depVal && !saleVal && !clean(l.rent) && clean(l.price)) {
-      if (deal === "매매") saleVal = clean(l.price);
-      else depVal = clean(l.price);
-    }
-
-    $("l-type").value = l && TYPES.indexOf(l.type) !== -1 ? l.type : TYPES[0];
-    $("l-place").value = l ? clean(l.place) : "";
-    $("l-title").value = l ? clean(l.title) : "";
-    $("l-deposit").value = depVal;
-    $("l-rent").value = l ? clean(l.rent) : "";
-    $("l-sale").value = saleVal;
-    $("l-premium").value = l ? clean(l.premium) : "";
-    $("l-maint").value = l ? clean(l.maintenance) : "";
-    $("l-area").value = l ? clean(l.area) : "";
-    $("l-floor").value = l ? clean(l.floor) : "";
-    $("l-usage").value = l ? clean(l.usage) : "";
-    $("l-approve").value = l ? clean(l.approvalDate) : "";
-    $("l-movein").value = l ? clean(l.moveIn) : "";
-    $("l-cond").value = l ? clean(l.conditions) : "";
-    $("l-yt").value = l ? clean(l.youtube) : "";
-    $("l-memo").value = l ? memoText(l) : "";
-
-    syncDeal();
-    syncCondChips();
-
-    var isSample = !!(l && l.sample);
-    $("sampleRow").hidden = !isSample;
-    $("l-sample").checked = isSample;
-    clearFormError();
-    renderPhoto();
-
-    $("adminList").hidden = true;
-    $("listingForm").hidden = false;
-    openSheet("adminWrap");
-    window.setTimeout(function () { $("l-place").focus(); }, 60);
-  }
-
-  function openAdminPanel() {
-    showAdminList();
-    openSheet("adminWrap");
-  }
-
-  function renderPhoto() {
-    var prev = $("photoPrev");
-    var pick = $("photoPick");
-    var ok = safePhoto(pendingPhoto);
-    if (ok) {
-      $("photoPrevImg").src = ok;
-      prev.hidden = false;
-      pick.hidden = true;
-    } else {
-      prev.hidden = true;
-      pick.hidden = false;
-      $("photoPrevImg").removeAttribute("src");
-    }
-    pick.classList.remove("busy");
-  }
-
-  function showFormError(msg) {
-    var el = $("lErr");
-    if (!el) return;
-    el.textContent = msg;
-    el.hidden = false;
-  }
-
-  function clearFormError() {
-    var el = $("lErr");
-    if (!el) return;
-    el.hidden = true;
-    el.textContent = "";
-  }
-
-  function readPhoto(file) {
-    if (!file) return;
-    if (!file.type || file.type.indexOf("image/") !== 0) {
-      showFormError("사진 파일만 올릴 수 있습니다.");
-      return;
-    }
-    var pick = $("photoPick");
-    pick.classList.add("busy");
-
-    var reader = new FileReader();
-    reader.onload = function (ev) {
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var maxW = 800;
-          var scale = img.width > maxW ? maxW / img.width : 1;
-          var w = Math.max(1, Math.round(img.width * scale));
-          var h = Math.max(1, Math.round(img.height * scale));
-          var canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          var ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          pendingPhoto = canvas.toDataURL("image/jpeg", 0.72);
-          renderPhoto();
-        } catch (e) {
-          showFormError("사진을 처리하지 못했습니다. 다른 사진으로 다시 시도해 주세요.");
-        }
-        pick.classList.remove("busy");
-      };
-      img.onerror = function () {
-        pick.classList.remove("busy");
-        showFormError("이 사진은 열 수 없습니다. 다른 사진으로 다시 시도해 주세요.");
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function saveListing(e) {
-    e.preventDefault();
-    clearFormError();
-
-    var type = $("l-type").value;
-    if (TYPES.indexOf(type) === -1) type = TYPES[0];
-    var deal = dealValue();
-
-    var place = clean($("l-place").value);
-    var title = clean($("l-title").value);
-    var area = clean($("l-area").value);
-    var floor = clean($("l-floor").value);
-    var deposit = clean($("l-deposit").value);
-    var rent = deal === "월세" ? clean($("l-rent").value) : "";
-    var salePrice = deal === "매매" ? clean($("l-sale").value) : "";
-    if (deal === "매매") deposit = "";
-    var ytRaw = clean($("l-yt").value);
-
-    if (!place) {
-      showFormError("위치를 적어주세요. 예: 중구 명동2가");
-      $("l-place").focus();
-      return;
-    }
-    if (!deposit && !rent && !salePrice) {
-      showFormError(deal === "매매" ? "매매가를 적어주세요. 예: 35억 원" : "보증금이나 월세를 하나 이상 적어주세요.");
-      $(deal === "매매" ? "l-sale" : "l-deposit").focus();
-      return;
-    }
-    if (!title) title = autoTitle({ place: place, floor: floor, type: type }) || place + " 매물";
-
-    var yt = "";
-    if (ytRaw) {
-      yt = safeUrl(ytRaw);
-      if (!yt) {
-        showFormError("유튜브 주소를 다시 확인해 주세요. http:// 또는 https://로 시작하는 주소만 저장됩니다.");
-        $("l-yt").focus();
-        return;
-      }
-    }
-
-    var prev = editingId ? getListing(editingId) : null;
-    var now = Date.now();
-    var id = editingId || genId();
-    var record = {
-      id: id,
-      title: title,
-      type: type,
-      deal: deal,
-      place: place,
-      area: area,
-      floor: floor,
-      deposit: deposit,
-      rent: rent,
-      salePrice: salePrice,
-      premium: clean($("l-premium").value),
-      maintenance: clean($("l-maint").value),
-      usage: clean($("l-usage").value),
-      approvalDate: clean($("l-approve").value),
-      moveIn: clean($("l-movein").value),
-      conditions: clean($("l-cond").value),
-      memo: clean($("l-memo").value),
-      youtube: yt,
-      photo: pendingPhoto || "",
-      status: prev ? (prev.status || "active") : "active",
-      sample: (prev && prev.sample) ? !!$("l-sample").checked : false,
-      createdAt: prev ? (prev.createdAt || now) : now,
-      updatedAt: now
-    };
-    record.price = priceText(record);
-
-    try {
-      localStorage.setItem(LS + id, JSON.stringify(record));
-    } catch (err) {
-      showFormError("저장 공간이 부족해 사진을 저장하지 못했습니다. 사진을 빼거나 더 작은 사진으로 다시 시도해 주세요.");
-      return;
-    }
-
-    filter = "전체";
-    syncTabs();
-    loadListings();
-    renderListings();
-    showAdminList();
-  }
-
-  function setStatus(id, status) {
-    var l = getListing(id);
-    if (!l) return;
-    l.status = status;
-    l.updatedAt = Date.now();
-    try { localStorage.setItem(LS + id, JSON.stringify(l)); } catch (e) { /* 무시 */ }
-    loadListings();
-    renderListings();
-    renderAdmin();
-  }
-
-  function removeListing(id) {
-    try { localStorage.removeItem(LS + id); } catch (e) { /* 무시 */ }
-    pendingDelete = null;
-    loadListings();
-    renderListings();
-    renderAdmin();
-  }
 
   /* ---------- 이벤트 ---------- */
   $("listingGrid").addEventListener("click", function (e) {
     var t = e.target.closest("[data-open-id]");
     if (t) { openDetail(t.getAttribute("data-open-id")); return; }
-    if (e.target.closest("[data-all]")) { filter = "전체"; syncTabs(); renderListings(); return; }
+    if (e.target.closest("[data-all]")) { filter = "전체"; shown = PAGE; renderTabs(); syncTabs(); renderListings(); return; }
   });
 
   $("tabs").addEventListener("click", function (e) {
     var t = e.target.closest("[data-filter]");
     if (!t) return;
     filter = t.getAttribute("data-filter");
+    shown = PAGE;
     syncTabs();
+    renderListings();
+  });
+
+  $("moreBtn").addEventListener("click", function () {
+    shown += PAGE;
     renderListings();
   });
 
   $("dtClose").addEventListener("click", function () { closeSheet("detailWrap"); });
   $("dtAsk").addEventListener("click", askAboutListing);
+  $("dtPrev").addEventListener("click", function () { showShot(dtIndex - 1); });
+  $("dtNext").addEventListener("click", function () { showShot(dtIndex + 1); });
+  $("dtThumbs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-shot]");
+    if (b) showShot(parseInt(b.getAttribute("data-shot"), 10));
+  });
 
   $("detailWrap").addEventListener("click", function (e) {
     if (e.target === this) closeSheet("detailWrap");
   });
 
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (!$("lb").hidden) closeLb();
       else if (!$("detailWrap").hidden) closeSheet("detailWrap");
+      else if ($("adminWrap") && !$("adminWrap").hidden) closeSheet("adminWrap");
       return;
     }
     if ($("lb").hidden) return;
@@ -2674,8 +2665,9 @@
 
   /* ---------- 시작 ---------- */
   loadListings();
-  renderListings();
+  renderTabs();
   syncTabs();
+  renderListings();
   renderCardNews();
 })();
 </script>
