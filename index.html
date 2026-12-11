@@ -2492,7 +2492,7 @@
     } else if (state === "sent") {
       box.textContent = "상담 내용이 담당자 메일로 전달되었습니다. 확인 후 연락드리겠습니다.";
     } else {
-      box.textContent = "메일 전송이 확인되지 않았습니다. 아래 전화나 이메일로도 꼭 연락 주세요.";
+      box.textContent = "메일 전송이 조금 지연되고 있습니다. 접수 내용은 이 화면에 그대로 남아 있으니, 급하시면 02-3789-3520이나 010-8110-3545로 전화 주시면 바로 확인해 드리겠습니다.";
     }
   }
 
@@ -2520,7 +2520,7 @@
       if (done) return;
       done = true;
       setSendState("failed");
-    }, 15000);
+    }, 30000);
 
     function finish(ok) {
       if (done) return;
