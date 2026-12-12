@@ -401,10 +401,59 @@
   .btn-more b{color:var(--coral-ink)}
   .more-note{font-size:13.5px;color:var(--muted);text-align:center}
 
-  .listing-grid{display:grid;gap:16px;margin-top:24px}
-  .listing-grid > .empty{grid-column:1/-1}
-  @media (min-width:620px){.listing-grid{grid-template-columns:1fr 1fr}}
-  @media (min-width:980px){.listing-grid{grid-template-columns:repeat(3,1fr)}}
+  /* 매물 목록 — 가로 스크롤 트랙
+     처음 6장만 그리고, 옆으로 넘기다 만나는 [더 보기] 카드나
+     아래 [매물 더 보기] 버튼으로 6장씩 이어서 펼친다. */
+  .listing-grid{
+    display:grid;grid-auto-flow:column;grid-auto-columns:82%;
+    gap:14px;margin-top:24px;padding-bottom:12px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;scrollbar-color:var(--line2) transparent;
+  }
+  .listing-grid::-webkit-scrollbar{height:6px}
+  .listing-grid::-webkit-scrollbar-track{background:transparent}
+  .listing-grid::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
+  .listing-grid > .lcard,.listing-grid > .lmore{scroll-snap-align:start}
+  @media (min-width:620px){.listing-grid{grid-auto-columns:minmax(0,46%)}}
+  @media (min-width:980px){.listing-grid{grid-auto-columns:minmax(0,30.6%)}}
+  /* 빈 상태·불러오는 중은 가로 트랙이 아니라 보통 블록으로 보여 준다 */
+  .listing-grid.is-empty{display:block;overflow:visible;padding-bottom:0}
+  .listing-grid.is-empty > .empty{margin-top:0}
+
+  /* 가로 트랙 끝에 붙는 [더 보기] 카드 */
+  .lmore{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+    width:100%;min-height:220px;padding:26px 18px;margin:0;
+    border:1.5px dashed var(--line2);border-radius:18px;background:transparent;
+    font-family:inherit;color:var(--ink);text-align:center;cursor:pointer;
+    transition:border-color .18s,background .18s,color .18s;
+  }
+  .lmore:hover{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-ink)}
+  .lmore-ic{
+    display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+    background:var(--coral-soft);color:var(--coral-ink);transition:background .18s,color .18s;
+  }
+  .lmore:hover .lmore-ic{background:var(--coral);color:#0F172A}
+  .lmore-ic svg{width:20px;height:20px}
+  .lmore b{font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+  .lmore b em{font-style:normal;color:var(--coral-ink)}
+  .lmore small{font-size:13.5px;font-weight:600;color:var(--muted)}
+
+  /* 좌우 이동 버튼 + 진행 막대 */
+  .list-nav{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .lnav-hint{flex:none;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+  .lnav-bar{position:relative;flex:1 1 auto;min-width:40px;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+  .lnav-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:999px;background:var(--coral)}
+  .lnav-btn{
+    flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;
+    transition:border-color .18s,color .18s,background .18s,opacity .18s;
+  }
+  .lnav-btn svg{width:17px;height:17px}
+  .lnav-btn:hover:not(:disabled){border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
+  .lnav-btn:disabled{opacity:.32;cursor:default}
 
   .lcard{
     display:block;width:100%;padding:0;margin:0;
@@ -1283,12 +1332,23 @@
         <button class="tab" type="button" data-filter="전체" aria-pressed="true">전체</button>
       </div>
 
-      <div class="listing-grid" id="listingGrid">
+      <div class="listing-grid is-empty" id="listingGrid" tabindex="0" role="region" aria-label="매물 목록, 좌우로 넘기며 볼 수 있습니다">
         <div class="empty">
           <span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h7A1.5 1.5 0 0 1 14 5.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 8h4M7 12h4M7 16h4M16.5 13.5h1M16.5 17h1"/></svg></span>
           <h3>매물을 불러오는 중입니다</h3>
           <p>잠시 후에도 보이지 않으면 02-3789-3520으로 전화 주세요.</p>
         </div>
+      </div>
+
+      <div class="list-nav" id="listNav" hidden>
+        <span class="lnav-hint" id="lnavHint">옆으로 넘겨 보세요</span>
+        <div class="lnav-bar" aria-hidden="true"><i id="listBar"></i></div>
+        <button class="lnav-btn" type="button" id="listPrev" aria-label="이전 매물 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>
+        </button>
+        <button class="lnav-btn" type="button" id="listNext" aria-label="다음 매물 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>
+        </button>
       </div>
 
       <div class="list-more" id="listMore" hidden>
@@ -1950,8 +2010,8 @@
       '</div></div>';
   }
 
-  /* 처음에 보여 줄 매물 수. [매물 더 보기]를 누를 때마다 이만큼씩 더 그린다. */
-  var PAGE = 9;
+  /* 처음에 가로 트랙에 보여 줄 매물 수. [매물 더 보기]를 누를 때마다 이만큼씩 더 그린다. */
+  var PAGE = 6;
   var shown = PAGE;
 
   function typeCount(t) {
@@ -1983,14 +2043,51 @@
       return filter === "전체" || l.type === filter;
     });
     if (!list.length) {
+      grid.classList.add("is-empty");
       grid.innerHTML = emptyMarkup();
       updateMore(0, 0);
+      syncNav();
       return;
     }
+    grid.classList.remove("is-empty");
     if (shown > list.length) shown = list.length;
     if (shown < PAGE) shown = PAGE;
-    grid.innerHTML = list.slice(0, shown).map(cardMarkup).join("");
-    updateMore(list.length, Math.min(shown, list.length));
+    var total = list.length;
+    var visible = Math.min(shown, total);
+    var html = list.slice(0, visible).map(cardMarkup).join("");
+    if (total > visible) html += moreCardMarkup(total, visible);
+    grid.innerHTML = html;
+    updateMore(total, visible);
+    syncNav();
+  }
+
+  /* 가로 트랙 맨 끝에 붙는 [더 보기] 카드 */
+  function moreCardMarkup(total, visible) {
+    var rest = total - visible;
+    var add = Math.min(PAGE, rest);
+    return '<button class="lmore" type="button" data-more="1" aria-label="매물 ' + add + '건 더 보기">' +
+      '<span class="lmore-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>' +
+      '<b>매물 더 보기 <em>+' + add + '건</em></b>' +
+      '<small>남은 ' + rest + '건</small></button>';
+  }
+
+  /* [매물 더 보기] — 6장씩 이어서 펼치고, 새로 붙은 첫 장으로 이동 */
+  function loadMore() {
+    var grid = $("listingGrid");
+    var list = listings.filter(function (l) {
+      return filter === "전체" || l.type === filter;
+    });
+    var before = Math.min(shown, list.length);
+    if (before >= list.length) return;
+    shown = before + PAGE;
+    renderListings();
+    var cards = grid ? grid.querySelectorAll("[data-open-id]") : [];
+    var target = cards[before];
+    if (target && target.scrollIntoView) {
+      try { target.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" }); }
+      catch (e) { grid.scrollLeft = target.offsetLeft; }
+    }
+    updateBar();
   }
 
   /* [매물 더 보기] 버튼과 건수 안내 */
@@ -2004,8 +2101,54 @@
       return;
     }
     box.hidden = false;
-    btn.innerHTML = '매물 더 보기' + (total - visible > 0 ? ' <b>+' + Math.min(PAGE, total - visible) + '건</b>' : '');
+    btn.innerHTML = '매물 더 보기 <b>+' + Math.min(PAGE, total - visible) + '건</b>';
     note.textContent = "전체 " + total + "건 중 " + visible + "건 표시 · 남은 " + (total - visible) + "건";
+  }
+
+  /* 가로 트랙 좌우 이동 · 진행 막대 */
+  function trackStep(grid) {
+    var cards = grid.querySelectorAll(".lcard");
+    if (cards.length > 1) return cards[1].offsetLeft - cards[0].offsetLeft;
+    if (cards.length === 1) return cards[0].offsetWidth + 14;
+    return Math.round(grid.clientWidth * 0.8);
+  }
+
+  function scrollTrack(dir) {
+    var grid = $("listingGrid");
+    if (!grid) return;
+    var left = grid.scrollLeft + dir * trackStep(grid);
+    try { grid.scrollTo({ left: left, behavior: "smooth" }); }
+    catch (e) { grid.scrollLeft = left; }
+  }
+
+  function updateBar() {
+    var grid = $("listingGrid");
+    var bar = $("listBar");
+    var prev = $("listPrev");
+    var next = $("listNext");
+    var hint = $("lnavHint");
+    if (!grid || !bar) return;
+    var max = grid.scrollWidth - grid.clientWidth;
+    if (max <= 2) {
+      bar.style.width = "100%";
+      bar.style.left = "0";
+    } else {
+      var w = Math.max(14, Math.min(100, (grid.clientWidth / grid.scrollWidth) * 100));
+      var p = Math.max(0, Math.min(1, grid.scrollLeft / max));
+      bar.style.width = w + "%";
+      bar.style.left = (p * (100 - w)) + "%";
+    }
+    if (prev) prev.disabled = grid.scrollLeft <= 2;
+    if (next) next.disabled = grid.scrollLeft >= max - 2;
+    if (hint) hint.style.display = grid.scrollLeft > 8 ? "none" : "";
+  }
+
+  function syncNav() {
+    var grid = $("listingGrid");
+    var nav = $("listNav");
+    if (!grid || !nav) return;
+    nav.hidden = grid.scrollWidth - grid.clientWidth <= 4;
+    updateBar();
   }
 
   function syncTabs() {
@@ -2299,10 +2442,17 @@
 
   /* ---------- 이벤트 ---------- */
   $("listingGrid").addEventListener("click", function (e) {
+    if (e.target.closest("[data-more]")) { loadMore(); return; }
     var t = e.target.closest("[data-open-id]");
     if (t) { openDetail(t.getAttribute("data-open-id")); return; }
-    if (e.target.closest("[data-all]")) { filter = "전체"; shown = PAGE; renderTabs(); syncTabs(); renderListings(); return; }
+    if (e.target.closest("[data-all]")) {
+      filter = "전체"; shown = PAGE; renderTabs(); syncTabs(); renderListings();
+      this.scrollLeft = 0; updateBar();
+      return;
+    }
   });
+
+  $("listingGrid").addEventListener("scroll", updateBar, { passive: true });
 
   $("tabs").addEventListener("click", function (e) {
     var t = e.target.closest("[data-filter]");
@@ -2311,11 +2461,20 @@
     shown = PAGE;
     syncTabs();
     renderListings();
+    $("listingGrid").scrollLeft = 0;
+    updateBar();
   });
 
   $("moreBtn").addEventListener("click", function () {
-    shown += PAGE;
-    renderListings();
+    loadMore();
+  });
+
+  $("listPrev").addEventListener("click", function () { scrollTrack(-1); });
+  $("listNext").addEventListener("click", function () { scrollTrack(1); });
+
+  window.addEventListener("resize", function () {
+    syncNav();
+    updateBar();
   });
 
   $("dtClose").addEventListener("click", function () { closeSheet("detailWrap"); });
@@ -2672,6 +2831,9 @@
   syncTabs();
   renderListings();
   renderCardNews();
+
+  /* 글꼴·사진이 늦게 들어와도 진행 막대가 맞게 다시 계산되도록 */
+  window.addEventListener("load", function () { syncNav(); updateBar(); });
 })();
 </script>
 </body>
