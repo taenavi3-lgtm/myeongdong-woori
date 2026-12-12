@@ -405,7 +405,7 @@
      처음 6장만 그리고, 옆으로 넘기다 만나는 [더 보기] 카드나
      아래 [매물 더 보기] 버튼으로 6장씩 이어서 펼친다. */
   .listing-grid{
-    display:grid;grid-auto-flow:column;grid-auto-columns:calc(100vw - 84px);
+    display:grid;grid-auto-flow:column;grid-auto-columns:calc(100vw - 96px);
     gap:14px;margin-top:24px;padding-bottom:12px;
     overflow-x:auto;overflow-y:hidden;
     scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
@@ -416,8 +416,8 @@
   .listing-grid::-webkit-scrollbar-track{background:transparent}
   .listing-grid::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
   .listing-grid > .lcard,.listing-grid > .lmore{scroll-snap-align:start}
-  @media (min-width:620px){.listing-grid{grid-auto-columns:min(44vw,340px)}}
-  @media (min-width:980px){.listing-grid{grid-auto-columns:clamp(300px,30vw,360px)}}
+  @media (min-width:620px){.listing-grid{grid-auto-columns:min(42vw,340px)}}
+  @media (min-width:980px){.listing-grid{grid-auto-columns:clamp(290px,29vw,350px)}}
   /* 빈 상태·불러오는 중은 가로 트랙이 아니라 보통 블록으로 보여 준다 */
   .listing-grid.is-empty{display:block;overflow:visible;padding-bottom:0}
   .listing-grid.is-empty > .empty{margin-top:0}
